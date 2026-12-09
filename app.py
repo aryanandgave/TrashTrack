@@ -135,21 +135,37 @@ quiz_questions = [
 ]
 
 # -------------------- PAGE STYLE --------------------
+
+
 # -------------------- PAGE STYLE --------------------
 st.markdown(
     """
     <style>
+    /* Main background and default text */
     .stApp {
-        background: #f8f5ff;
-        color: #352348;
+        background: #171323 !important;
+        color: #ffffff !important;
     }
 
+    .stApp [data-testid="stMain"] {
+        background: #171323 !important;
+    }
+
+    /* All headings and normal text */
     .stApp h1, .stApp h2, .stApp h3,
-    .stApp h4, .stApp p, .stApp li,
-    .stApp label, .stApp span {
-        color: #352348;
+    .stApp h4, .stApp h5, .stApp p,
+    .stApp li, .stApp label,
+    .stApp .stMarkdown,
+    .stApp .stCaption {
+        color: #ffffff !important;
     }
 
+    /* Top header */
+    header[data-testid="stHeader"] {
+        background: #171323 !important;
+    }
+
+    /* Purple hero banner */
     .hero {
         background: linear-gradient(135deg, #30204f, #7654a8);
         padding: 30px 22px;
@@ -163,32 +179,108 @@ st.markdown(
         color: white !important;
     }
 
+    /* Information cards */
     .info-card {
-        background: white;
-        border: 1px solid #e4d7f5;
+        background: #292139;
+        border: 1px solid #7654a8;
         border-radius: 16px;
         padding: 18px;
         margin: 8px 0;
-        color: #352348;
+        color: white;
     }
 
     .info-card h3, .info-card p {
-        color: #352348 !important;
+        color: white !important;
     }
 
+    /* Input boxes */
+    .stTextInput input,
+    .stTextArea textarea,
+    .stNumberInput input {
+        background: #292139 !important;
+        color: white !important;
+        border: 1px solid #9876c5 !important;
+    }
+
+    /* Dropdowns and select boxes */
+    div[data-baseweb="select"] > div {
+        background: #292139 !important;
+        color: white !important;
+    }
+
+    div[data-baseweb="popover"],
+    div[data-baseweb="menu"],
+    ul[data-testid="stSelectboxVirtualDropdown"] {
+        background: #292139 !important;
+        color: white !important;
+    }
+
+    /* Radio buttons and navigation */
+    div[role="radiogroup"] label,
     div[role="radiogroup"] label p {
-        color: #352348 !important;
+        color: white !important;
     }
 
-    div[role="radiogroup"] label {
-        color: #352348 !important;
+    /* Buttons */
+    .stButton > button {
+        background: #7654a8 !important;
+        color: white !important;
+        border: 1px solid #a88bd0 !important;
+        border-radius: 10px !important;
+    }
+
+    .stButton > button:hover {
+        background: #9671c8 !important;
+        color: white !important;
+        border: 1px solid white !important;
+    }
+
+    /* File uploader */
+    [data-testid="stFileUploader"] {
+        background: #292139 !important;
+        border: 1px solid #7654a8 !important;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    [data-testid="stFileUploader"] p,
+    [data-testid="stFileUploader"] span {
+        color: white !important;
+    }
+
+    /* Success, error, warning and information messages */
+    div[data-testid="stAlert"] {
+        background: #292139 !important;
+        border: 1px solid #9876c5 !important;
+    }
+
+    div[data-testid="stAlert"] p,
+    div[data-testid="stAlert"] span {
+        color: white !important;
+    }
+
+    /* Metrics and data tables */
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricLabel"] {
+        color: white !important;
+    }
+
+    [data-testid="stDataFrame"] {
+        color: white !important;
+    }
+
+    /* Footer and divider */
+    hr {
+        border-color: #7654a8 !important;
+    }
+
+    .stCaption {
+        color: #d5c6eb !important;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
-   
-
 
 
 # -------------------- SESSION STATE --------------------
@@ -305,6 +397,8 @@ elif page == "Identify Waste":
                 info = waste_info.get(category, waste_info["trash"])
 
                 st.success(f"Identified category: {category.capitalize()}")
+                st.toast("Waste identified successfully!", icon="♻️")
+                st.toast("Great job! Correct answer.", icon="🎉")
                 st.metric("Confidence", f"{confidence:.2f}%")
 
                 st.subheader("Identification Result")
@@ -447,6 +541,7 @@ elif page == "Eco Quiz":
                     + question["answer"]
                     + ". "
                     + question["explanation"]
+                    
                 )
 
             if question_index + 1 >= len(quiz_questions):
