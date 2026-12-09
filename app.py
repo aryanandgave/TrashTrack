@@ -135,12 +135,21 @@ quiz_questions = [
 ]
 
 # -------------------- PAGE STYLE --------------------
+# -------------------- PAGE STYLE --------------------
 st.markdown(
     """
     <style>
     .stApp {
         background: #f8f5ff;
+        color: #352348;
     }
+
+    .stApp h1, .stApp h2, .stApp h3,
+    .stApp h4, .stApp p, .stApp li,
+    .stApp label, .stApp span {
+        color: #352348;
+    }
+
     .hero {
         background: linear-gradient(135deg, #30204f, #7654a8);
         padding: 30px 22px;
@@ -149,15 +158,11 @@ st.markdown(
         text-align: center;
         margin-bottom: 20px;
     }
-    .hero h1 {
-        color: white;
-        font-size: 42px;
-        margin: 0;
+
+    .hero h1, .hero p {
+        color: white !important;
     }
-    .hero p {
-        color: white;
-        margin: 8px 0 0;
-    }
+
     .info-card {
         background: white;
         border: 1px solid #e4d7f5;
@@ -166,21 +171,25 @@ st.markdown(
         margin: 8px 0;
         color: #352348;
     }
+
+    .info-card h3, .info-card p {
+        color: #352348 !important;
+    }
+
+    div[role="radiogroup"] label p {
+        color: #352348 !important;
+    }
+
+    div[role="radiogroup"] label {
+        color: #352348 !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
+   
 
-st.markdown(
-    """
-    <div class="hero">
-        <h1>♻️ TrashTrack</h1>
-        <p>Smart Waste Classification and Recycling Assistant</p>
-        <p>Identify waste, understand its category and discover responsible disposal methods.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+
 
 # -------------------- SESSION STATE --------------------
 if "history" not in st.session_state:
