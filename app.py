@@ -18,8 +18,8 @@ st.set_page_config(
     layout="wide",
 )
 
-MODEL_PATH = "TrashTrack_MobileNetV2.keras"
-CLASS_PATH = "class_names.json"
+MODEL_PATH = "TrashTrack_MobileNetV2 (1) (1).keras"
+CLASS_PATH = "class_names (1).json"
 
 # -------------------- LOAD TRAINED AI MODEL --------------------
 @st.cache_resource
